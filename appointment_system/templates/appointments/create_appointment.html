@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create Appointment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">Create New Appointment</h2>
+            </div>
+            <div class="card-body">
+                {% if error_message %}
+                    <div class="alert alert-danger">{{ error_message }}</div>
+                {% endif %}
+
+                <form method="post" id="appointment-form" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_title" class="form-label">Title:</label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                            <div class="error-message">{{ form.title.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_description" class="form-label">Description:</label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="error-message">{{ form.description.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="id_start_date" class="form-label">Start Date:</label>
+                            {{ form.start_date }}
+                            {% if form.start_date.errors %}
+                                <div class="error-message">{{ form.start_date.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_start_time" class="form-label">Start Time:</label>
+                            {{ form.start_time }}
+                            {% if form.start_time.errors %}
+                                <div class="error-message">{{ form.start_time.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="id_end_date" class="form-label">End Date:</label>
+                            {{ form.end_date }}
+                            {% if form.end_date.errors %}
+                                <div class="error-message">{{ form.end_date.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_end_time" class="form-label">End Time:</label>
+                            {{ form.end_time }}
+                            {% if form.end_time.errors %}
+                                <div class="error-message">{{ form.end_time.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="mb-3 mt-3">
+                        <label class="form-label fw-semibold">Participants:</label>
+                        <div class="border p-3 rounded" style="max-height: 200px; overflow-y: auto;">
+                            {{ form.participants }}
+                        </div>
+                        {% if form.participants.errors %}
+                            <div class="error-message">{{ form.participants.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4 py-2 fw-bold">Create Appointment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/form_validation.js' %}"></script>
+{% endblock %}
+ 
